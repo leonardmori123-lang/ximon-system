@@ -22,7 +22,6 @@ const ROLE_SCREENS = {
     { label: 'Suppliers', href: '/suppliers.html' },
     { label: 'Purchase requisitions', href: '/prs.html' },
     { label: 'Purchase orders', href: '/pos.html' },
-    { label: 'Late and outstanding deliveries', href: null },
   ],
   verifier: [
     { label: 'Open purchase orders', href: '/pos.html' },
