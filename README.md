@@ -64,7 +64,7 @@ Test users (password is `SEED_PASSWORD` from `.env`, default `ximon123`): `owner
 
 ## Known limitations (left out on purpose, to name when presenting)
 
-- Not built, from the proposal: comparing supplier quotations and the three-quotation rule (the `Quotation` table exists but nothing uses it), small cash buys, the three-way match (PO, receiving report, supplier invoice), a separate backup approver (any user with the owner role can approve, but there is no screen to add users), the tools log and returning leftovers to stock, photos, and late-delivery alerts.
+- Not built, from the proposal: comparing supplier quotations and the three-quotation rule (the `Quotation` table exists but nothing uses it), owner reports (the Reports row is hidden from the owner menu), small cash buys, the three-way match (PO, receiving report, supplier invoice), a separate backup approver (any user with the owner role can approve, but there is no screen to add users), the tools log and returning leftovers to stock, photos, and late-delivery alerts.
 - Cost is not charged to the project when items are issued, because items have no cost. The budget check counts approved purchase requisitions and purchase orders only (see the budget rule above).
 - A requisition that is partly fulfilled or fulfilled cannot be cancelled. The rest of a partly fulfilled requisition stays open until the missing items are delivered.
 - There is no change-password screen. The test users keep the password from `SEED_PASSWORD` until someone changes it in the database.
@@ -91,3 +91,4 @@ Test users (password is `SEED_PASSWORD` from `.env`, default `ximon123`): `owner
 | 2026-11-28 | Leo | Purchasing (PO print page) | Phone layout for public/css/po-print.css (screen only, print unchanged); unit price input on the PR page no longer shrinks too far (public/js/pr.js) |
 | 2026-11-28 | Leo | Inventory (low-stock alert) | New server/services/lowStock.js (watchLowStock). The owner and every active purchaser get one notification when an item's Available drops to its reorder point, after an RF approval or a count adjustment. New tests/low-stock.test.js (11 tests) |
 | 2026-11-29 | Leo | Inventory (stock history) | New `server/services/stockHistory.js`, `GET /api/items/:id/history` (owner, custodian, purchaser), and a History button and window on the Item list. Read-only. New `tests/stock-history.test.js` (10 tests) |
+| 2026-11-29 | Leo | Home menu (owner) | Hid the owner's "Reports" row, which had no page behind it (public/js/app.js). Reports stay on the not-built list |
